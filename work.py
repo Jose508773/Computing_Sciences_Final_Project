@@ -24,10 +24,37 @@ search_by_student_id("S001")
 def search_by_sleep_hours(sleep_hours):
     sleep_hours = float(sleep_hours)
 
-    result = data[data["sleep_hours"].round(2) == round(sleep_hours, 2)]
+    result = data[data["sleep_hours"].round(1) == round(sleep_hours, 1)]
 
     if result.empty:
         print("No students found that slept that amount of hours.")
     else:
         print(f"Students who slept about {sleep_hours} hours.")
         print(result.to_string(index=False))
+
+#test search by sleep hours
+search_by_sleep_hours(5.9)
+
+#make a function to analyze sleep time hours within a range, including average sleep time
+def analyze_sleep_time_range(min_sleep_hours, max_sleep_hours):
+
+    #set range boundries
+    result = data[(data["sleep_hours"] >= min_sleep_hours) & (data["sleep_hours"] <= max_sleep_hours)]
+
+    if result.empty:
+        print("No students found within that sleep range.")
+        return
+    print(f"Students sleeping{min_sleep_hours} to {max_sleep_hours} hours:")
+    print(f"Number of student: len{result}") #counts how many students slept within the range
+
+    #calculating average screen time
+    average_screen_time = result["screen_time_hours"].mean()
+    print(f"Average screen time: {average_screen_time:.2f} hours.")
+
+    #print stress level ;ercentages per average screen time
+    print("\nStress level percentages:")
+    stress_level = (result["stress_level"].value_counts(normalize=True) * 100)
+
+    print(stress_level.round(1))
+
+#test average sleep time and stress level
