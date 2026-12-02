@@ -1,6 +1,6 @@
 import numpy as np 
 import pandas as pd 
-#import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt
 
 data = pd.read_csv("students.csv", delimiter=",")
 
@@ -46,7 +46,7 @@ def analyze_sleep_hours_range(min_sleep_hours, max_sleep_hours):
         print("No students found within that sleep range.")
         return
     print(f"Students sleeping{min_sleep_hours} to {max_sleep_hours} hours:")
-    print(f"Number of student: len(result)") #counts how many students slept within the range
+    print(f"Number of student: {len(result)}") #counts how many students slept within the range
 
     #calculating average sleep time
     average_sleep_hours = result["sleep_hours"].mean()
@@ -60,3 +60,45 @@ def analyze_sleep_hours_range(min_sleep_hours, max_sleep_hours):
 
 #test average sleep time and stress level
 analyze_sleep_hours_range(5, 9)
+
+#creating a histogram of sleep hours
+sleep_values = data["sleep_hours"].dropna()
+sleep_max = int(np.ceil(sleep_values.max()))
+sleep_bins = np.arange(0, sleep_max + 2, 1)
+
+#plotting histogram
+plt.figure(figsize=(8, 5))
+plt.hist(sleep_values, bins=sleep_bins, edgecolor="black", color="pink")
+plt.xlabel("Sleep Hours")
+plt.ylabel("Number of Students")
+plt.title("Distribution of Student Sleep Hours")
+plt.xticks(sleep_bins)
+plt.grid(axis="y", alpha=0.3)
+
+plt.savefig("sleep_histogram.png", dpi=300, bbox_inches="tight")
+plt.show()
+
+#creating a histogram of sleep hours
+screen_values = data["screen_time_hours"].dropna()
+
+screen_max = int(np.ceil(screen_values.max()))
+screen_bins = np.arange(0, screen_max + 2, 1)
+
+#plotting histogram
+plt.figure(figsize=(8, 5))
+
+plt.hist(
+    screen_values,
+    bins=screen_bins,
+    edgecolor="black",
+    color="lightgreen"
+)
+
+plt.xlabel("Screen Time Hours")
+plt.ylabel("Number of Students")
+plt.title("Distribution of Student Screen Time")
+plt.xticks(screen_bins)
+plt.grid(axis="y", alpha=0.3)
+
+plt.savefig("screen_time_histogram.png", dpi=300, bbox_inches="tight")
+plt.show()
