@@ -45,11 +45,11 @@ def analyze_sleep_time_range(min_sleep_hours, max_sleep_hours):
         print("No students found within that sleep range.")
         return
     print(f"Students sleeping{min_sleep_hours} to {max_sleep_hours} hours:")
-    print(f"Number of student: len{result}") #counts how many students slept within the range
+    print(f"Number of student: len(result)") #counts how many students slept within the range
 
-    #calculating average screen time
-    average_screen_time = result["screen_time_hours"].mean()
-    print(f"Average screen time: {average_screen_time:.2f} hours.")
+    #calculating average sleep time
+    average_sleep_time = result["sleep_time_hours"].mean()
+    print(f"Average sleep time: {average_sleep_time:.2f} hours.")
 
     #print stress level ;ercentages per average screen time
     print("\nStress level percentages:")
