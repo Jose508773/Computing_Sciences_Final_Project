@@ -1,5 +1,6 @@
 import numpy as np 
 import pandas as pd 
+#import matplotlib.pyplot as plt
 
 data = pd.read_csv("students.csv", delimiter=",")
 
@@ -36,7 +37,7 @@ def search_by_sleep_hours(sleep_hours):
 search_by_sleep_hours(5.9)
 
 #make a function to analyze sleep time hours within a range, including average sleep time
-def analyze_sleep_time_range(min_sleep_hours, max_sleep_hours):
+def analyze_sleep_hours_range(min_sleep_hours, max_sleep_hours):
 
     #set range boundries
     result = data[(data["sleep_hours"] >= min_sleep_hours) & (data["sleep_hours"] <= max_sleep_hours)]
@@ -48,8 +49,8 @@ def analyze_sleep_time_range(min_sleep_hours, max_sleep_hours):
     print(f"Number of student: len(result)") #counts how many students slept within the range
 
     #calculating average sleep time
-    average_sleep_time = result["sleep_time_hours"].mean()
-    print(f"Average sleep time: {average_sleep_time:.2f} hours.")
+    average_sleep_hours = result["sleep_hours"].mean()
+    print(f"Average sleep time: {average_sleep_hours:.2f} hours.")
 
     #print stress level ;ercentages per average screen time
     print("\nStress level percentages:")
@@ -58,3 +59,4 @@ def analyze_sleep_time_range(min_sleep_hours, max_sleep_hours):
     print(stress_level.round(1))
 
 #test average sleep time and stress level
+analyze_sleep_hours_range(5, 9)
