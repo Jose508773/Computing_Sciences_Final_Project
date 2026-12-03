@@ -102,3 +102,120 @@ plt.grid(axis="y", alpha=0.3)
 
 plt.savefig("screen_time_histogram.png", dpi=300, bbox_inches="tight")
 plt.show()
+
+
+#working on line fitting plotting
+
+#converting stress levels to numbered scores
+stress_scores = {"Low": 1, "Medium": 2, "High": 3}
+
+data["stress_score"] = data["stress_level"].map(stress_scores)
+
+def f(x, m, b):
+    return m * x + b
+
+
+def linefit(x, y):
+    N = len(y)
+
+    Ex = np.sum(x) / N
+    Ey = np.sum(y) / N
+    Exx = np.sum(x ** 2) / N
+    Exy = np.sum(x * y) / N
+
+    m_best = (Exy - Ex * Ey) / (Exx - Ex ** 2)
+    b_best = (Exx * Ey - Ex * Exy) / (Exx - Ex ** 2)
+
+    return m_best, b_best
+
+
+#using average stress we previously calculated for each stress level^^^
+#we'll fit sleep hours to average stress
+sleep_stress = data.groupby(
+    "sleep_hours",
+    as_index=False
+)["stress_score"].mean()
+
+x = sleep_stress["sleep_hours"].to_numpy()
+y = sleep_stress["stress_score"].to_numpy()
+
+m_sleep, b_sleep = linefit(x, y)
+
+fit_values = f(x, m_sleep, b_sleep)
+
+chi_squared = np.sum((fit_values - y) ** 2)
+
+print(f"Sleep line slope: {m_sleep:.3f}")
+print(f"Sleep line intercept: {b_sleep:.3f}")
+print(f"Sleep chi-squared: {chi_squared:.3f}")
+
+#plot graph
+plt.figure(figsize=(8, 5))
+
+plt.plot(x, y, "o", label="Average stress by sleep hours")
+
+plt.plot(x, fit_values, color="red", label="Best-fit line")
+
+plt.xlabel("Sleep Hours")
+plt.ylabel("Average Stress Score")
+plt.title("Sleep Hours and Average Stress Level")
+plt.yticks([1, 2, 3], ["Low", "Medium", "High"])
+plt.legend()
+plt.grid(alpha=0.3)
+
+plt.savefig("sleep_stress_line_fit.png", dpi=300, bbox_inches="tight")
+
+plt.show()
+
+
+#same for screen time
+screen_stress = data.groupby(
+    "screen_time_hours",
+    as_index=False
+)["stress_score"].mean()
+
+x_screen = screen_stress["screen_time_hours"].to_numpy()
+y_screen = screen_stress["stress_score"].to_numpy()
+
+m_screen, b_screen = linefit(x_screen, y_screen)
+
+screen_fit_values = f(
+    x_screen,
+    m_screen,
+    b_screen
+)
+
+print(f"Screen-time line slope: {m_screen:.3f}")
+print(f"Screen-time line intercept: {b_screen:.3f}")
+
+#plotting
+plt.figure(figsize=(8, 5))
+
+plt.plot(
+    x_screen,
+    y_screen,
+    "o",
+    label="Average stress by screen time"
+)
+
+plt.plot(
+    x_screen,
+    screen_fit_values,
+    color="red",
+    label="Best-fit line"
+)
+
+plt.xlabel("Screen-Time Hours")
+plt.ylabel("Average Stress Score")
+plt.title("Screen Time and Average Stress Level")
+plt.yticks([1, 2, 3], ["Low", "Medium", "High"])
+plt.legend()
+plt.grid(alpha=0.3)
+
+plt.savefig(
+    "screen_stress_line_fit.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.show()
